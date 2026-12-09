@@ -48,3 +48,22 @@ data/raw/*_Qwen3-32B-FP8_*/
 
 #에이전트.md 파일
 claude.md
+# 에이전트용 지침·설정 파일 — 공개 저장소에 커밋하지 않는다(맨 끝에 둔다: 뒤의 `!` 패턴이 뒤집지 않게).
+CLAUDE.md
+CLAUDE.*.md
+AGENTS.md
+AGENTS.*.md
+GEMINI.md
+GEMINI.*.md
+.cursorrules
+.windsurfrules
+.mcp.json
+.claude/
+.cursor/
+.agents/
+.codex/
+.gemini/
+.windsurf/
+.github/copilot-instructions.md
+.github/instructions/
+_work/
