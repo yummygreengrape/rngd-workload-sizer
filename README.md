@@ -741,3 +741,18 @@ python -m pytest tests/ -q
 | [02-plan.md](docs/02-plan.md) | 측정 정의·데이터 스키마·용량 수식 (실험 목록은 04로 대체) |
 | [04-experiment-program.md](docs/04-experiment-program.md) | 측정 프로그램 설계 |
 | [05-session-1-log.md](docs/05-session-1-log.md) | 실측 세션 전체 기록 (실패 포함) |
+
+## 라이선스
+
+이 저장소는 두 가지 라이선스를 씁니다.
+
+| 대상 | 라이선스 |
+|---|---|
+| 코드 — `planner/`, `benchmark/`(측정 구성 JSON 포함), `analysis/*.py`, `app/`, `tests/`, `pyproject.toml` | MIT — [LICENSE](LICENSE) |
+| 실측 데이터·문서·그래프 — `data/`, `docs/`, `analysis/plots/`, 이 README | CC BY 4.0 — [LICENSES/CC-BY-4.0.txt](LICENSES/CC-BY-4.0.txt) |
+
+경로가 기준입니다. `benchmark/` 안의 설명 문서와 측정 구성 JSON 은 코드와 함께 MIT 이고, `data/` 안에 남은 실행 구성
+기록은 측정 데이터로 CC BY 4.0 입니다.
+
+실측 데이터·문서·그래프를 쓸 때는 출처(`yummygreengrape/rngd-workload-sizer`)와 라이선스를 밝히고, 바꾼 부분이 있으면
+그 사실을 적어 주세요.
