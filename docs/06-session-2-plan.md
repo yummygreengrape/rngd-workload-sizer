@@ -106,6 +106,6 @@
 
 ## 5. 세션 종료 시
 
-- [ ] `benchmark/sync_results.sh` 로 전체 회수
+- [ ] `benchmark/sync_results.sh <ssh 별칭>` 로 전체 회수
 - [ ] `python -m analysis.process` — **실측 유실 경고가 뜨면 반드시 확인**
 - [ ] 모든 서버 종료 후 `furiosa-smi ps` 로 카드 반납 확인

@@ -6,6 +6,7 @@
 
 from __future__ import annotations
 
+import os
 import platform
 import shutil
 import subprocess
@@ -47,7 +48,8 @@ def package_versions() -> dict[str, str]:
 
 def collect(git_root: str | None = None) -> dict[str, Any]:
     env: dict[str, Any] = {
-        "host": platform.node(),
+        # 실제 호스트 이름은 기록하지 않는다. 결과가 공개 저장소에 커밋된다.
+        "host": os.environ.get("RNGD_HOST_LABEL", "rngd-eval"),
         "platform": platform.platform(),
         "machine": platform.machine(),
         "python": sys.version.split()[0],

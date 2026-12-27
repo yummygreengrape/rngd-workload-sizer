@@ -6,6 +6,7 @@
 - prefix cache 오염을 비율로 판정하는가 (건수로 하면 전부 오탐)
 """
 
+import json
 import pytest
 
 from benchmark.runner import (
@@ -325,3 +326,25 @@ class TestLoadRetention:
                          make_target(), make_records(5, out_tokens=128, span=1.0), None)
         assert res.validation["load_retention"]["verdict"] == "UNDERFILLED"
         assert res.validation["capacity_usable"] is True
+
+
+# --- 환경 정보: 실제 호스트 이름은 공개 산출물에 남기지 않는다 ---
+
+
+def test_real_hostname_is_not_recorded(monkeypatch):
+    from benchmark import env
+
+    monkeypatch.delenv("RNGD_HOST_LABEL", raising=False)
+    monkeypatch.setattr(env.platform, "node", lambda: "SECRET-HOST")
+    monkeypatch.setattr(env, "_run", lambda *a, **k: None)
+    got = env.collect()
+    assert got["host"] == "rngd-eval"
+    assert "SECRET-HOST" not in json.dumps(got)
+
+
+def test_host_label_can_be_set(monkeypatch):
+    from benchmark import env
+
+    monkeypatch.setenv("RNGD_HOST_LABEL", "lab-a")
+    monkeypatch.setattr(env, "_run", lambda *a, **k: None)
+    assert env.collect()["host"] == "lab-a"
